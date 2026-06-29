@@ -2,6 +2,29 @@
 
 日本株、米国株、米国ETFの価格推移と基本的なリスク・リターン指標を確認するための Streamlit アプリです。Python、pandas、Plotly、yfinance を使ったデータ分析とWebアプリ化の展示を目的としています。
 
+## アプリの開き方
+
+GitHub リポジトリ:
+
+https://github.com/Clident/stock-analysis-app
+
+このURLはソースコードのURLです。Webアプリとして公開アクセスするには、Streamlit Community Cloud へのデプロイが必要です。
+
+ローカルで確認する場合:
+
+```bash
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+起動後、ブラウザで以下を開きます。
+
+```text
+http://localhost:8501
+```
+
+公開URLは Streamlit Community Cloud でデプロイ後に発行されます。発行後、ここにURLを追記してください。
+
 ## 主な機能
 
 - 日本株、米国株、米国ETFの株価データ取得
@@ -90,4 +113,4 @@ git push -u origin main
 
 ## 中文说明
 
-本项目是一个用于求职面试展示的美股・日股分析 Web 应用。支持日本股票、美国股票和美国ETF，可展示价格走势、收益率、波动率、最大回撤和夏普比率。本应用仅用于数据分析和技术展示，不构成任何投资建议。
+本项目是一个用于求职面试展示的美股・日股分析 Web 应用。GitHub 地址是代码地址，不等于公开网页地址。要公开访问，需要部署到 Streamlit Community Cloud；本地运行后可打开 `http://localhost:8501`。本应用仅用于数据分析和技术展示，不构成任何投资建议。
