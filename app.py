@@ -10,6 +10,22 @@ from metrics import calculate_drawdown, calculate_metrics, normalize_to_100
 
 st.set_page_config(page_title="米国株・日本株分析", layout="wide")
 
+PLOTLY_CONFIG = {
+    "displaylogo": False,
+    "scrollZoom": False,
+    "doubleClick": False,
+    "modeBarButtonsToRemove": [
+        "zoom",
+        "pan",
+        "select",
+        "lasso2d",
+        "zoomIn",
+        "zoomOut",
+        "autoScale",
+        "resetScale",
+    ],
+}
+
 
 def t(key: str) -> str:
     return TEXTS[st.session_state.lang][key]
@@ -119,6 +135,7 @@ def base_layout(fig: go.Figure, title: str, y_title: str) -> go.Figure:
     fig.update_layout(
         title=title,
         height=420,
+        dragmode=False,
         margin=dict(l=20, r=20, t=60, b=30),
         legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
         xaxis_title=t("date"),
@@ -138,16 +155,16 @@ def render_charts(stock_data) -> None:
     price_fig.add_trace(go.Scatter(x=data.index, y=price, name=t("close"), mode="lines"))
     price_fig.add_trace(go.Scatter(x=data.index, y=ma20, name=t("ma20"), mode="lines"))
     price_fig.add_trace(go.Scatter(x=data.index, y=ma60, name=t("ma60"), mode="lines"))
-    st.plotly_chart(base_layout(price_fig, t("price_chart"), t("price")), width="stretch")
+    st.plotly_chart(base_layout(price_fig, t("price_chart"), t("price")), width="stretch", config=PLOTLY_CONFIG)
 
     volume_fig = go.Figure()
     volume_fig.add_trace(go.Bar(x=data.index, y=data["Volume"], name=t("volume"), marker_color="#64748b"))
-    st.plotly_chart(base_layout(volume_fig, t("volume_chart"), t("volume")), width="stretch")
+    st.plotly_chart(base_layout(volume_fig, t("volume_chart"), t("volume")), width="stretch", config=PLOTLY_CONFIG)
 
     drawdown = calculate_drawdown(price)
     drawdown_fig = go.Figure()
     drawdown_fig.add_trace(go.Scatter(x=drawdown.index, y=drawdown * 100, name=t("max_drawdown"), mode="lines", fill="tozeroy"))
-    st.plotly_chart(base_layout(drawdown_fig, t("drawdown_chart"), "%"), width="stretch")
+    st.plotly_chart(base_layout(drawdown_fig, t("drawdown_chart"), "%"), width="stretch", config=PLOTLY_CONFIG)
 
 
 def build_summary(values: dict, period: str) -> str:
@@ -226,7 +243,7 @@ def render_comparison(period: str) -> None:
     fig = go.Figure()
     for column in normalized.columns:
         fig.add_trace(go.Scatter(x=normalized.index, y=normalized[column], name=column, mode="lines"))
-    st.plotly_chart(base_layout(fig, t("comparison_chart"), t("normalized")), width="stretch")
+    st.plotly_chart(base_layout(fig, t("comparison_chart"), t("normalized")), width="stretch", config=PLOTLY_CONFIG)
 
     if rows:
         st.markdown(f"#### {t('comparison_table')}")
