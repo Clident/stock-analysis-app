@@ -16,13 +16,10 @@ PLOTLY_CONFIG = {
     "doubleClick": False,
     "modeBarButtonsToRemove": [
         "zoom",
-        "pan",
         "select",
         "lasso2d",
         "zoomIn",
         "zoomOut",
-        "autoScale",
-        "resetScale",
     ],
 }
 
